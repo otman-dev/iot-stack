@@ -1,0 +1,39 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+  mqtt-bridge:
+    build: ./mqtt-bridge
+    container_name: mqtt-bridge
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+  mqtt_bridge_live:
+    build: ./mqtt_bridge_live
+    container_name: mqtt_bridge_live
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+    environment:
+      - MONGO_URI=mongodb+srv://mouhib_db_user:Hhk7qIiF5lUjNf2b@farm-cluster-01.mxvp7p0.mongodb.net/
+      - DB_NAME=farmLabPreview
+    networks:
+      - iot-network
+
+networks:
+  iot-network:
+    driver: bridge

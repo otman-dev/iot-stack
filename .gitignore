@@ -1,0 +1,14 @@
+# Exclude Mosquitto data and logs (they are runtime files)
+mosquitto/data/
+mosquitto/log/
+
+# Exclude environment files with secrets (if any)
+.env
+*.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Docker build cache
+.dockerignore
